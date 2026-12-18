@@ -1,0 +1,5 @@
+{
+  "cam_high": {"serial": "240123124582", "device": "/dev/video_overhead"},
+  "cam_left_wrist": {"serial": "255323070311", "device": "/dev/video_left"},
+  "cam_right_wrist": {"serial": "260323073497", "device": "/dev/video_right"}
+}

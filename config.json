@@ -1,0 +1,104 @@
+{
+  "control_hz": 30,
+  "execute_points": 30,
+  "smoothing_alpha": 1.0,
+  "control_mode": "position",
+  "velocity_feedforward": 1.0,
+  "trajectory": {
+    "max_velocity": [
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "max_acceleration": [
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "max_jerk": [
+      50.0,
+      50.0,
+      50.0,
+      50.0,
+      50.0,
+      50.0
+    ],
+    "command_timeout": 0.15
+  },
+  "active_arms": "both",
+  "left_channel": "can_follower_l",
+  "right_channel": "can_follower_r",
+  "gripper_type": "linear_4310",
+  "left_gripper_limits": null,
+  "right_gripper_limits": null,
+  "right_gravity": {
+    "ee_mass": 0.903,
+    "gravity_comp_factor": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "left_gravity": null,
+  "server_url": "http://127.0.0.1:8877",
+  "request_timeout": 5,
+  "cameras": {
+    "cam_high": {
+      "serial": "408122072021",
+      "auto_exposure": true
+    },
+    "cam_left_wrist": {
+      "serial": "260322274929",
+      "auto_exposure": false,
+      "exposure_us": 9500,
+      "gain": 16
+    },
+    "cam_right_wrist": {
+      "serial": "260422272011",
+      "auto_exposure": false,
+      "exposure_us": 9500,
+      "gain": 16
+    }
+  },
+  "dagger": {
+    "server_url": "http://127.0.0.1:8875",
+    "model_port": 8875,
+    "model_step": 19999,
+    "model_checkpoint": "checkpoints/pi05_yam_plug/plug_rtc_hg_r1_7030_b128_20k/19999",
+    "model_norm_relative": "assets/yam_plug_dec08_30hz/norm_stats.json",
+    "model_norm_sha256": "ab4a6cd4b37a6edcb31298be486d156bf81edba6f4d91a88beb08a3ee7f9f9b8",
+    "task": "insert plug into socket",
+    "output": "data/plug_bimanual",
+    "pedal_mode": "align_on_pause",
+    "left_stiffness": 1.0,
+    "right_stiffness": 0.4,
+    "drag_threshold_deg": [
+      1.0,
+      1.0
+    ],
+    "drag_release_s": 0.5,
+    "after_push": "gravity",
+    "left_leader_serial": "FTBIHS0V",
+    "right_leader_preset": "presets/right_leader_zero.json",
+    "right_gravity_preset": "presets/right_gello_gravity.json",
+    "right_gravity_enabled": true,
+    "right_gravity_gains": [
+      0.6,
+      0.8,
+      1.2,
+      1.4,
+      0.6,
+      0.6
+    ],
+    "cameras_preset": "presets/teleop_cameras.json"
+  }
+}

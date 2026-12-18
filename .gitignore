@@ -1,9 +1,13 @@
 # These paths can be directories or local symlinks.
-/config.json
 /config.*.json
 !/config.example.json
+# Track only this station's four presets and the reusable examples.
 /presets/*
 !/presets/*.example.json
+!/presets/leader_FTBIHS0V.json
+!/presets/right_leader_zero.json
+!/presets/right_gello_gravity.json
+!/presets/teleop_cameras.json
 /udev
 /runtime/*
 !/runtime/ftservo/

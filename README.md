@@ -15,15 +15,20 @@ bash scripts/setup.sh install
 
 ## 准备本机文件
 
-同一套设备换电脑时，可私下转移下列文件并核对设备映射。请勿把实机标定、设备序列号或带访问码的网页链接发布到仓库。更换机械臂需使用对应设备的标定。模板中的 `null` 和 `REPLACE_...` 都要替换。
+本私有仓库包含当前工作站的 `config.json`、左右主臂标定和三路相机配置，默认模型步数为 `19999`。这些文件含设备序列号，请保持仓库私有。同一套设备换电脑时，先核对端口和设备映射，再单独准备分词器和模型权重。更换机械臂时，请使用新设备自己的标定。
 
 ```text
 config.json
 presets/
   teleop_cameras.json
-  leader_<左主臂序列号>.json
+  leader_FTBIHS0V.json
   right_leader_zero.json
   right_gello_gravity.json
+```
+
+以下文件需单独迁移。
+
+```text
 runtime/policy/paligemma_tokenizer.model
 checkpoints/pi05_yam_plug/plug_rtc_hg_r1_7030_b128_20k/19999/
   params/
