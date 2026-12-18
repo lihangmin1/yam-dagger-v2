@@ -10,7 +10,11 @@
 /vendor/*
 !/vendor/yam_active_gello/
 /checkpoint
+# Keep the directory guide, ignore weights and a local checkpoints symlink.
 /checkpoints
+!/checkpoints/
+/checkpoints/*
+!/checkpoints/README.md
 /data
 /runs
 /recordings

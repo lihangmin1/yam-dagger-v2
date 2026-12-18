@@ -34,7 +34,7 @@ checkpoints/pi05_yam_plug/plug_rtc_hg_r1_7030_b128_20k/19999/
 - [相机模板](presets/teleop_cameras.example.json) 对应俯视、左腕和右腕。核对序列号与视频节点。默认使用 V4L2 的 YUYV 640×480、30 Hz 彩色流。独立客户端另用 `config.json` 的 `cameras`。
 - [左主臂标定模板](presets/leader.example.json) 的 `serial` 要与文件名和 `dagger.left_leader_serial` 一致。`signs` 用于遥操作，`motor_to_model_signs` 用于重力模型。两组方向各有六个 ±1，需分别确认。
 - [右主臂零位](presets/right_leader_zero.example.json) 和 [右主臂重力标定](presets/right_gello_gravity.example.json) 分别填写。核对串口、零位、夹爪行程、模型轴向和 `yam_dagger/paths.py` 中的 `RIGHT_LEADER_SIGNS`。
-- 按上述结构放入完整模型步数目录和分词器。可把整个 `checkpoints` 目录链接到数据盘。更换默认模型时同步修改 `dagger.model_checkpoint` 与 `dagger.model_step`。界面按任务的归一化文件路径和 SHA-256 筛选可用模型。
+- 将完整模型放入项目根目录的 [checkpoints/](checkpoints/README.md)。每次打开「选择并启动模型」或「切换模型」时，采集台都会重新扫描该目录及其子目录。新增兼容模型无需改代码或重启网页。权重存放在数据盘时可通过 `YAM_CHECKPOINTS` 指定扫描目录。
 - 默认采集目录为 `data/plug_bimanual`，可修改 `dagger.output` 或将 `data` 链接到数据盘。日志和界面上次选择的模型保存在 `runs/`。
 
 ## 自检与启动
