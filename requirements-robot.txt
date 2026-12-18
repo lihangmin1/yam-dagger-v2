@@ -1,0 +1,15 @@
+# Station versions used in addition to the i2rt checkout
+numpy==2.2.6
+scipy==1.15.3
+pillow==12.2.0
+psutil==7.2.2
+mcap==1.4.0
+mcap-ros2-support==0.5.7
+mujoco==3.8.1
+ruckig==0.15.3
+pyserial==3.5
+dynamixel-sdk==4.1.0
+pyrealsense2==2.59.1.11053
+glfw==2.10.0
+trimesh==4.12.2
+viser==1.0.29

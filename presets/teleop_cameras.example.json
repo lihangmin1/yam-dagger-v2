@@ -1,0 +1,14 @@
+{
+  "cam_high": {
+    "serial": "REPLACE_CAM_HIGH",
+    "device": "/dev/video_overhead"
+  },
+  "cam_left_wrist": {
+    "serial": "REPLACE_CAM_LEFT_WRIST",
+    "device": "/dev/video_left"
+  },
+  "cam_right_wrist": {
+    "serial": "REPLACE_CAM_RIGHT_WRIST",
+    "device": "/dev/video_right"
+  }
+}

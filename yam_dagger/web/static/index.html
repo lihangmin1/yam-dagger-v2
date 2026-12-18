@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YAM · 双臂 DAgger 采集台</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+  <script src="/joints.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <img src="/icon.svg" width="38" height="38" alt="">
+    <h1>双臂采集台</h1><span class="brand">YAM / DAgger v2</span>
+    <span class="spacer"></span>
+    <span id="network" class="badge">正在连接</span>
+    <span id="pedal">踏板待检测</span>
+    <button type="button" id="alignView" aria-pressed="false" aria-controls="views">排插对位</button>
+    <button id="joint-link" class="joint-link" type="button">关节曲线</button>
+    <button id="settings" data-action="settings" type="button" disabled>采集设置</button>
+  </div></header>
+  <main class="wrap">
+    <div id="notice" role="alert" hidden></div>
+    <section class="services" aria-label="后台服务">
+      <div class="service">
+        <div><strong>机械臂后台</strong><span id="hardware-state">检测中</span>
+          <p id="hardware-detail">双从臂</p></div>
+        <button data-action="hardware" type="button" disabled>启动机械臂后台</button>
+      </div>
+      <div class="service">
+        <div><strong>模型服务</strong><span id="model-state">检测中</span>
+          <p id="model-detail">检测中</p></div>
+        <div class="model-actions">
+          <button id="modelButton" class="main" data-action="model" type="button" disabled>选择并启动模型</button>
+          <button id="exitModel" class="stop" data-action="stop_model" type="button" disabled>退出当前模型</button>
+        </div>
+      </div>
+    </section>
+    <section id="views" aria-label="实时相机画面">
+      <div id="alignHint" hidden>
+        <strong>主视角 · 排插对位</strong>
+        <span>让排插外沿贴合绿框，开关对准右侧小方框。画面仅作对位参考。</span>
+      </div>
+      <figure id="cam_high">
+        <img hidden alt="俯视实时画面">
+        <p>正在连接相机</p>
+        <button id="socketToggle" type="button" aria-pressed="true" aria-controls="socketGuide"
+                title="12 月 8 日成功演示第 21 条的排插位置，仅用于画面对位">排插轮廓</button>
+        <svg id="socketGuide" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid meet"
+             aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+          <defs>
+            <g id="socketProfile" transform="rotate(-2 354 239)">
+              <rect x="284.5" y="212.5" width="139" height="53" rx="6"/>
+              <rect x="391" y="234" width="10" height="10" rx="2"/>
+              <path d="M348 239h12 M354 233v12"/>
+            </g>
+          </defs>
+          <use href="#socketProfile" xlink:href="#socketProfile" stroke="#102839" stroke-width="4" stroke-opacity=".85"/>
+          <use href="#socketProfile" xlink:href="#socketProfile" stroke="#5cffbc" stroke-width="2"/>
+        </svg>
+        <figcaption>俯视 <span></span></figcaption>
+      </figure>
+      <figure id="cam_left_wrist"><img hidden alt="左腕实时画面"><p>正在连接相机</p><figcaption>左腕 <span></span></figcaption></figure>
+      <figure id="cam_right_wrist"><img hidden alt="右腕实时画面"><p>正在连接相机</p><figcaption>右腕 <span></span></figcaption></figure>
+    </section>
+    <section class="hero">
+      <div class="overview">
+        <div class="phase"><span class="eyebrow" id="mode">DAgger · 双臂</span>
+          <h2 id="title" aria-live="polite">正在连接工作站</h2><p id="hint">等待采集台返回控制状态。</p>
+        </div>
+        <div class="metrics">
+          <div><span>本轮时长</span><strong id="total">00:00.0</strong></div>
+          <div><span>接管次数</span><strong id="count">0</strong></div>
+          <div><span>人工累计</span><strong id="manual">00:00.0</strong></div>
+        </div>
+      </div>
+      <div id="timeline" aria-label="本轮控制时间轴"></div>
+      <div class="legend">
+        <span class="policy">策略</span><span class="human">人工</span>
+        <span class="transition">切换</span><span class="paused">暂停</span>
+        <small>30 Hz　·　仅保存策略和人工帧</small>
+      </div>
+    </section>
+    <div class="grid">
+      <section class="card controls">
+        <div class="row"><h2>运行控制</h2><button class="stop" data-action="stop" type="button" disabled>中止运行</button></div>
+        <div class="buttons">
+          <button class="main" data-action="launch" id="main" type="button" disabled>启动 DAgger</button>
+          <button data-action="takeover" type="button" disabled>人工接管 <kbd>I</kbd></button>
+          <button data-action="return" type="button" disabled>交还策略 <kbd>P</kbd></button>
+          <button data-action="pause" type="button" disabled><span id="pauseAction">暂停</span> <kbd>Space</kbd></button>
+          <button data-action="save" class="save" type="button" disabled>保存并结束 <kbd>S</kbd></button>
+          <button data-action="discard" class="discard" type="button" disabled>丢弃本轮 <kbd>F</kbd></button>
+          <button data-action="home" type="button" disabled>双从臂回零</button>
+          <button data-action="replay" type="button" disabled>双从臂回放</button>
+        </div>
+        <p class="warning">左右主臂独立响应推动。左臂默认卸力后渐入重力补偿，右臂卸力后无补偿。请持续承托双臂。</p>
+      </section>
+      <section class="card history">
+        <div class="row"><h2>人工接管记录</h2><span>工作站时间</span></div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>序号</th><th>接管时刻</th><th>距开始</th><th>结束时刻</th><th>时长</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div id="empty"><p>进入人工模式后，这里会显示每次接管的起止时间和时长。</p></div>
+        </div>
+        <div class="metadata"><span id="task"></span><span id="model"></span></div>
+      </section>
+    </div>
+    <section class="card" id="joint-traces">
+      <div class="row"><h2>从臂实测关节角</h2><span id="joint-state" role="status">等待反馈</span></div>
+      <p class="joint-help">最近 10 秒 · 单位 ° · 点击关节单独查看，再次点击恢复全部</p>
+      <div class="joint-grid">
+        <div><h3>左从臂</h3><canvas id="joints-left" aria-label="左从臂实测角度"></canvas>
+          <div class="joint-values" id="values-left"></div></div>
+        <div><h3>右从臂</h3><canvas id="joints-right" aria-label="右从臂实测角度"></canvas>
+          <div class="joint-values" id="values-right"></div></div>
+      </div>
+    </section>
+    <section class="card console">
+      <div class="row"><h2>运行日志</h2><span id="path"></span></div>
+      <pre id="logs" tabindex="0">等待连接…</pre>
+    </section>
+    <footer>网页断联 3 秒后会请求暂停采集，或中止回零、回放。软件中止不能替代急停。</footer>
+  </main>
+
+  <dialog id="configuration">
+    <form id="configForm">
+      <h2>采集设置</h2>
+      <label>模型服务<input name="server_url" type="url" required maxlength="512"></label>
+      <label>任务标签<input name="task" required maxlength="512"></label>
+      <label>工作站保存目录（相对项目根目录）<input name="output" required maxlength="512"></label>
+      <div class="stiffness-pair">
+        <label>左主臂手拖刚度<input name="left_stiffness" type="number" inputmode="decimal" required min="0.1" max="1" step="0.01"></label>
+        <label>右主臂手拖刚度<input name="right_stiffness" type="number" inputmode="decimal" required min="0.1" max="1" step="0.01"></label>
+      </div>
+      <p class="stiffness-help">两侧可分别设置 0.10–1.00。数值越大，接管时手拖阻力越大。下一轮采集生效。</p>
+      <label>踏板模式
+        <select name="pedal_mode"></select>
+      </label>
+      <p id="pedalHelp"></p>
+      <p id="takeoverHelp"></p>
+      <p>默认推动阈值 1°，卸力 0.5 秒。左臂托稳后再用 0.5 秒渐入补偿。</p>
+      <div class="actions"><button type="button" data-cancel>取消</button><button class="main">应用设置</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="modelPicker">
+    <form id="modelForm">
+      <h2 id="modelTitle">选择模型</h2>
+      <p id="currentModel" hidden></p>
+      <label>步数和模型目录<select id="checkpoint" required></select></label>
+      <p id="modelTarget"></p>
+      <div class="actions"><button type="button" data-cancel>取消</button><button class="main" id="modelSubmit">启动模型服务</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="recordings">
+    <form id="recordingForm">
+      <h2>双从臂回放</h2>
+      <p id="recordingDir"></p>
+      <label>已保存的录制<select id="recording" required></select></label>
+      <p>按 30 Hz 只回放策略和人工指令（含双夹爪），跳过暂停和切换。离线预检不会移动机械臂。</p>
+      <div class="actions"><button type="button" data-cancel>取消</button><button class="main">离线预检</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="playback">
+    <form id="playForm">
+      <h2>确认双从臂实机回放</h2>
+      <p id="playFile"></p><p id="playSummary"></p>
+      <p>双从臂和夹爪将按原速运动。请确认夹爪空载且张开 ≥ 95%、路径净空、急停可用。力矩超限仅告警，不自动停止。</p>
+      <label>输入 PLAY 确认<input id="playText" autocomplete="off" required pattern="PLAY" maxlength="4"></label>
+      <div class="actions"><button type="button" data-cancel>取消</button><button class="stop">开始实机回放</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm">
+    <h2 id="question"></h2><p id="description"></p>
+    <div class="actions"><button type="button" data-cancel autofocus>取消</button><button id="accept" class="stop" type="button"></button></div>
+  </dialog>
+
+  <dialog id="login">
+    <form id="loginForm">
+      <h2>连接采集台</h2>
+      <p>请粘贴工作站终端本次启动打印的完整链接（包含 # 后的访问令牌）。</p>
+      <label>访问链接<input name="address" type="password" required autocomplete="off"></label>
+      <div class="actions"><button class="main">连接工作站</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

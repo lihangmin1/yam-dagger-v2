@@ -1,0 +1,8 @@
+# Separate Python 3.11 environment for both leader dynamics workers
+numpy==1.26.0
+scipy==1.15.3
+pin==2.7.0
+eigenpy==3.5.1
+hpp-fcl==2.4.4
+cmeel-boost==1.83.0
+cmeel-urdfdom==3.1.1.1

@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="active_gello_feetech">
+  <mujoco>
+    <compiler meshdir="meshes" strippath="true" discardvisual="false" fusestatic="false" balanceinertia="false" />
+  </mujoco>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="6.09695244655e-06 0.0387669378706 0.00889963291817" rpy="0 0 0" />
+      <mass value="0.14358" />
+      <inertia ixx="0.000171816703812" ixy="1.49381789193e-08" ixz="1.04152047064e-08" iyy="9.49773900211e-05" iyz="-2.02345913196e-05" izz="0.000218918799368" />
+    </inertial>
+  </link>
+  <link name="link_j1">
+    <inertial>
+      <origin xyz="-0.000324222928057 -0.0203472100828 0.0394702499649" rpy="0 0 0" />
+      <mass value="0.080426" />
+      <inertia ixx="2.52785023006e-05" ixy="-1.70220900737e-08" ixz="7.11807976147e-08" iyy="2.85463427771e-05" iyz="1.82575345499e-06" izz="1.33070369779e-05" />
+    </inertial>
+  </link>
+  <link name="link_j2">
+    <inertial>
+      <origin xyz="-5.77333649606e-05 0.0509188506144 0.141209186651" rpy="0 0 0" />
+      <mass value="0.114947" />
+      <inertia ixx="0.000395574069572" ixy="6.65514290857e-07" ixz="1.78966008157e-06" iyy="0.000352471235435" iyz="-0.000127892557332" izz="6.69162111278e-05" />
+    </inertial>
+  </link>
+  <link name="link_j3">
+    <inertial>
+      <origin xyz="-0.0189363543501 0.121839878703 -0.000241013486631" rpy="0 0 0" />
+      <mass value="0.080242" />
+      <inertia ixx="0.000389704273699" ixy="5.80673952006e-07" ixz="-7.69657836643e-08" iyy="3.91294596235e-05" iyz="9.62746765565e-05" izz="0.000360820275451" />
+    </inertial>
+  </link>
+  <link name="link_j4">
+    <inertial>
+      <origin xyz="-0.0144995918398 0.0528971458161 0.0188532015692" rpy="0 0 0" />
+      <mass value="0.055655" />
+      <inertia ixx="2.58810631652e-05" ixy="-1.314816314e-10" ixz="-5.00327575826e-11" iyy="1.23755807272e-05" iyz="-6.90930682921e-06" izz="2.31062430267e-05" />
+    </inertial>
+  </link>
+  <link name="link_j5">
+    <inertial>
+      <origin xyz="-1.39404456444e-18 -0.00649724820888 -0.0178508070979" rpy="0 0 0" />
+      <mass value="0.038013" />
+      <inertia ixx="5.88339394833e-06" ixy="-2.09682477818e-17" ixz="7.63160437036e-18" iyy="5.09460006448e-06" iyz="-7.29257732628e-07" izz="3.35643897175e-06" />
+    </inertial>
+  </link>
+  <link name="link_j6">
+    <inertial>
+      <origin xyz="-0.00303422848567 0.0203601088785 -0.0412360912031" rpy="0 0 0" />
+      <mass value="0.112207" />
+      <inertia ixx="8.59952343025e-05" ixy="4.72278815299e-06" ixz="-1.53921695941e-06" iyy="3.78686410053e-05" iyz="-3.0357285003e-06" izz="6.26052708983e-05" />
+    </inertial>
+  </link>
+  <link name="link_j7">
+    <inertial>
+      <origin xyz="0.00441573856235 0.0132873334634 -0.00672072962672" rpy="0 0 0" />
+      <mass value="0.003859" />
+      <inertia ixx="8.20820581857e-07" ixy="-3.19273741819e-09" ixz="3.21243163087e-09" iyy="2.4420037653e-07" iyz="2.73791223122e-07" izz="6.13356545484e-07" />
+    </inertial>
+  </link>
+  <joint name="J1_yaw" type="continuous">
+    <parent link="base_link" />
+    <child link="link_j1" />
+    <origin xyz="0 0.063 0.0378" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="1.22583125" velocity="7.85398163397" />
+  </joint>
+  <joint name="J2_pitch" type="continuous">
+    <parent link="link_j1" />
+    <child link="link_j2" />
+    <origin xyz="0 -0.021 0.0547" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit effort="1.22583125" velocity="7.85398163397" />
+  </joint>
+  <joint name="J3" type="continuous">
+    <parent link="link_j2" />
+    <child link="link_j3" />
+    <origin xyz="0.0192 0.0678054934144 0.186294062071" rpy="0 0 0" />
+    <axis xyz="-1 3.58978758545e-17 4.4408920985e-16" />
+    <limit effort="1.22583125" velocity="7.85398163397" />
+  </joint>
+  <joint name="J4_output_assembly_hinge" type="continuous">
+    <parent link="link_j3" />
+    <child link="link_j4" />
+    <origin xyz="-0.0045 0.188059338288 -0.0205608312695" rpy="0 0 0" />
+    <axis xyz="-1 3.84503802886e-17 5.55111512313e-16" />
+    <limit effort="0.44129925" velocity="10.471975512" />
+  </joint>
+  <joint name="J5_drive_mount_hinge" type="continuous">
+    <parent link="link_j4" />
+    <child link="link_j5" />
+    <origin xyz="-0.0145 0.0615585234966 0.00685916794628" rpy="0 0 0" />
+    <axis xyz="-1.66739039602e-16 -0.342024130103 -0.939691169708" />
+    <limit effort="0.44129925" velocity="10.471975512" />
+  </joint>
+  <joint name="J6_grip_output_hinge" type="continuous">
+    <parent link="link_j5" />
+    <child link="link_j6" />
+    <origin xyz="-4.58075417875e-18 0.00421985838295 -0.0308008570535" rpy="0 0 0" />
+    <axis xyz="0 -0.939691169708 0.342024130103" />
+    <limit effort="0.44129925" velocity="10.471975512" />
+  </joint>
+  <joint name="J7_press" type="revolute">
+    <parent link="link_j6" />
+    <child link="link_j7" />
+    <origin xyz="0.0080100669445 0.0275998904144 -0.0426982117626" rpy="0 0 0" />
+    <axis xyz="-0.999999999992 -3.58714014178e-06 1.78644267853e-06" />
+    <limit effort="0.44129925" velocity="10.471975512" lower="0" upper="0.349065850399" />
+  </joint>
+</robot>

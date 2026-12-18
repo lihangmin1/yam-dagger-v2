@@ -1,0 +1,6 @@
+{
+  "port": "REPLACE_SERIAL_DEVICE",
+  "baud": 1000000,
+  "zero_ticks": {"1": null, "2": null, "3": null, "4": null, "5": null, "6": null, "7": null},
+  "gripper_ticks": [null, null]
+}

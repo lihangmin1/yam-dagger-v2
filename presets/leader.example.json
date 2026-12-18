@@ -1,0 +1,9 @@
+{
+  "serial": "REPLACE_LEFT_SERIAL",
+  "baud": 1000000,
+  "offsets_rad": [null, null, null, null, null, null],
+  "signs": [null, null, null, null, null, null],
+  "motor_to_model_signs": [null, null, null, null, null, null],
+  "gripper_open_rad": null,
+  "gripper_closed_rad": null
+}
